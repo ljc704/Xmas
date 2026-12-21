@@ -478,7 +478,13 @@
     });
   }
 
+  let gift2RevealTimer = null;
+
   function resetRewardInteractions() {
+    if (gift2RevealTimer) {
+      clearTimeout(gift2RevealTimer);
+      gift2RevealTimer = null;
+    }
     state.revealedGiftStep = 1;
     updateGiftProgressUi();
 
@@ -1746,9 +1752,15 @@
     const flipped = el.gift1Card.classList.toggle("is-flipped");
     el.gift1Card.setAttribute("aria-pressed", String(flipped));
 
-    // 拆開第 1 份小秘密後，依序呈現第 2 份禮物（兌換券）
-    if (state.revealedGiftStep < 2) {
-      setTimeout(() => revealGiftStep(2, true), 360);
+    // 拆開第 1 份（空盒）後，先停頓 2.2 秒讓他看完反應，再浮現第 2 份禮物
+    if (state.revealedGiftStep < 2 && !gift2RevealTimer) {
+      const delay = typeof GP.gift2RevealDelayMs === "number" ? GP.gift2RevealDelayMs : 2200;
+      gift2RevealTimer = setTimeout(() => {
+        gift2RevealTimer = null;
+        if (state.mode === "reward") {
+          revealGiftStep(2, true);
+        }
+      }, delay);
     }
   }
 

@@ -87,7 +87,9 @@ const GAME_CONFIG = {
     milestone2Score: 65,
     starScore: 5,
     giftScore: 10,
-    specialScore: 15
+    specialScore: 15,
+    // 打開第 1 份（空盒）後，延遲多久才浮現第 2 份禮物（單位：毫秒）
+    gift2RevealDelayMs: 2200
   }
 };
 
