@@ -1394,29 +1394,27 @@ button:focus-visible,
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 4px 6px 8px 2px;
+  padding: 2px 2px 8px;
   flex: 1 1 auto;
   min-height: 0;
   touch-action: pan-y;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(180, 146, 92, 0.45) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .letter-content-scroll::-webkit-scrollbar {
-  width: 4px;
-}
-
-.letter-content-scroll::-webkit-scrollbar-thumb {
-  background: rgba(180, 146, 92, 0.45);
-  border-radius: 4px;
+  display: none;
+  width: 0;
 }
 
 .letter-greeting {
-  margin: 0 42px 14px 0;
+  margin: 0 42px 12px 0;
+  padding: 2px 2px 0;
   font-family: var(--font-serif);
   font-size: 1.12rem;
   font-weight: 700;
   color: #8F222C;
+  flex-shrink: 0;
 }
 
 .letter-body {
