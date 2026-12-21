@@ -71,7 +71,6 @@ body {
   position: relative;
 }
 
-/* 鍵盤焦點無障礙指示 */
 button:focus-visible,
 [role="button"]:focus-visible {
   outline: 2px solid var(--gold);
@@ -134,7 +133,7 @@ button:focus-visible,
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 60;
+  z-index: 70;
 }
 
 /* 右上角靜音按鈕（符合 44x44px 觸控熱區標準） */
@@ -194,7 +193,7 @@ button:focus-visible,
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s ease;
+  transition: opacity 0.4s var(--ease-out-expo), visibility 0.4s ease;
 }
 
 .screen.is-active {
@@ -220,7 +219,7 @@ button:focus-visible,
   border-radius: 0;
   background: transparent;
   text-align: center;
-  animation: cardFloatIn 0.65s var(--ease-out-expo) both;
+  animation: cardFloatIn 0.6s var(--ease-out-expo) both;
 }
 
 @keyframes cardFloatIn {
@@ -295,7 +294,7 @@ button:focus-visible,
   box-shadow:
     0 12px 26px rgba(4, 8, 22, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease, filter 0.2s ease;
+  transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .primary-btn:hover {
@@ -364,7 +363,7 @@ button:focus-visible,
 
 .score-pill {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 4px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
@@ -376,10 +375,12 @@ button:focus-visible,
   box-shadow: 0 4px 12px rgba(4, 8, 22, 0.3);
 }
 
-.score-star {
+.score-star-svg {
+  width: 14px;
+  height: 14px;
   color: var(--gold);
-  font-size: 0.85rem;
   margin-right: 2px;
+  flex-shrink: 0;
 }
 
 .score-value {
@@ -441,7 +442,7 @@ button:focus-visible,
 
 .milestone-marker {
   position: absolute;
-  top: -6px;
+  top: -7px;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -450,17 +451,21 @@ button:focus-visible,
 }
 
 .milestone-icon {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.92rem;
-  background: rgba(15, 24, 48, 0.92);
-  border: 1.5px solid rgba(248, 250, 252, 0.26);
-  filter: grayscale(0.85) brightness(0.7);
-  transition: transform 0.32s var(--ease-out-expo), filter 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  background: rgba(15, 24, 48, 0.94);
+  border: 1.5px solid rgba(248, 250, 252, 0.24);
+  color: rgba(248, 250, 252, 0.45);
+  transition: transform 0.32s var(--ease-out-expo), color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.milestone-icon svg {
+  width: 15px;
+  height: 15px;
 }
 
 .milestone-num {
@@ -472,8 +477,8 @@ button:focus-visible,
 }
 
 .milestone-marker.is-unlocked .milestone-icon {
-  filter: none;
-  background: rgba(255, 209, 102, 0.28);
+  color: var(--gold-strong);
+  background: rgba(255, 209, 102, 0.24);
   border-color: var(--gold);
   box-shadow: 0 4px 10px rgba(4, 8, 22, 0.45);
   animation: milestonePop 0.45s var(--ease-out-expo);
@@ -498,7 +503,7 @@ button:focus-visible,
   max-width: calc(100% - 32px);
   padding: 10px 18px;
   border-radius: var(--radius-pill);
-  background: rgba(13, 22, 46, 0.88);
+  background: rgba(13, 22, 46, 0.9);
   border: 1px solid rgba(255, 209, 102, 0.55);
   box-shadow: 0 12px 28px rgba(4, 8, 22, 0.52);
   backdrop-filter: blur(12px);
@@ -510,7 +515,7 @@ button:focus-visible,
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.32s ease, transform 0.32s var(--ease-out-expo);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo);
   z-index: 25;
 }
 
@@ -520,7 +525,7 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   階段三：通關拆禮物舞台（Reward Stage）
+   階段三：通關拆禮物舞台（依序呈現）
    ========================================================================== */
 .reward-screen {
   touch-action: pan-y;
@@ -544,7 +549,6 @@ button:focus-visible,
   display: none;
 }
 
-/* 預留左右 54px，確保在任何窄螢幕皆不與右上角靜音鈕重疊 */
 .reward-header {
   text-align: center;
   padding: 8px 54px 2px;
@@ -560,15 +564,64 @@ button:focus-visible,
 }
 
 .reward-subtitle {
-  margin: 0;
+  margin: 0 0 10px;
   font-size: 0.84rem;
   color: var(--snow-muted);
+}
+
+/* 禮物依序解鎖進度指示 */
+.gift-progress-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 16, 38, 0.56);
+  border: 1px solid rgba(248, 250, 252, 0.14);
+}
+
+.gift-progress-text {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--snow-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gift-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gift-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(248, 250, 252, 0.24);
+  transition: background-color 0.28s ease, transform 0.28s var(--ease-out-expo);
+}
+
+.gift-dot.is-active {
+  background: var(--gold);
+  transform: scale(1.18);
 }
 
 .surprises-section {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* 依序呈現動畫 */
+.gift-step {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition: opacity 0.42s var(--ease-out-expo), transform 0.42s var(--ease-out-expo);
+}
+
+.gift-step.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .unlock-badge {
@@ -584,7 +637,7 @@ button:focus-visible,
   letter-spacing: 0.04em;
 }
 
-/* 禮物 1：3D 翻牌卡片（採 CSS Grid 疊層，自動依文案高度延伸不裁切） */
+/* 禮物 1：3D 翻牌卡片（CSS Grid 疊層自適應高度） */
 .flip-card {
   width: 100%;
   perspective: 1100px;
@@ -594,7 +647,7 @@ button:focus-visible,
 .flip-card-inner {
   display: grid;
   width: 100%;
-  transition: transform 0.65s var(--ease-out-expo);
+  transition: transform 0.58s var(--ease-out-expo);
   transform-style: preserve-3d;
 }
 
@@ -636,13 +689,18 @@ button:focus-visible,
   justify-content: space-between;
 }
 
-.card-glyph {
-  font-size: 1.35rem;
+.card-icon-svg {
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+  flex-shrink: 0;
 }
 
-.card-glyph-small {
+.card-star-svg {
+  width: 15px;
+  height: 15px;
   color: var(--gold);
-  font-size: 0.95rem;
+  flex-shrink: 0;
 }
 
 .card-title {
@@ -678,12 +736,12 @@ button:focus-visible,
   text-align: right;
 }
 
-/* 禮物 2：聖誕專屬兌換券 */
+/* 禮物 2：聖誕專屬兌換券（列表預覽卡，點擊開啟大張截圖 Modal） */
 .voucher-ticket {
   position: relative;
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, rgba(168, 36, 49, 0.88) 0%, rgba(114, 24, 38, 0.92) 100%);
-  border: 1px solid rgba(255, 209, 102, 0.4);
+  background: linear-gradient(145deg, rgba(168, 36, 49, 0.9) 0%, rgba(114, 24, 38, 0.94) 100%);
+  border: 1px solid rgba(255, 209, 102, 0.42);
   box-shadow:
     0 14px 28px rgba(4, 8, 22, 0.4),
     inset 0 1px 0 rgba(255, 232, 180, 0.24);
@@ -691,7 +749,12 @@ button:focus-visible,
   -webkit-backdrop-filter: blur(14px);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.22s var(--ease-out-expo);
+  transition: transform 0.2s var(--ease-out-expo), border-color 0.2s ease;
+}
+
+.voucher-ticket:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 209, 102, 0.72);
 }
 
 .voucher-ticket:active {
@@ -709,6 +772,7 @@ button:focus-visible,
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 8px;
+  flex-wrap: wrap;
 }
 
 .voucher-badge {
@@ -732,35 +796,11 @@ button:focus-visible,
   line-height: 1.4;
 }
 
-/* 使用 margin-right 為右側蓋章保留實體空間，確保零重疊 */
 .voucher-desc {
-  margin: 0 84px 0 0;
+  margin: 0;
   font-size: 0.84rem;
   line-height: 1.52;
   color: rgba(255, 245, 240, 0.9);
-}
-
-.voucher-stamp {
-  position: absolute;
-  right: 14px;
-  bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 8px;
-  border: 1.5px solid var(--gold);
-  color: var(--gold);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  transform: rotate(-10deg) scale(1.22);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.26s ease, transform 0.34s var(--ease-out-expo);
-  background: rgba(114, 24, 38, 0.7);
-}
-
-.voucher-ticket.is-stamped .voucher-stamp {
-  opacity: 1;
-  transform: rotate(-10deg) scale(1);
 }
 
 .voucher-divider {
@@ -810,13 +850,14 @@ button:focus-visible,
   color: var(--gold-strong);
 }
 
-.voucher-footer {
+.voucher-action-hint {
   font-size: 0.78rem;
-  color: rgba(255, 245, 240, 0.92);
+  font-weight: 600;
+  color: #FFF4D4;
 }
 
 /* ==========================================================================
-   中央壓軸大獎：立體聖誕信封（去除多餘外層卡片框，呈現純淨漂浮信封）
+   中央壓軸大獎：立體聖誕信封
    ========================================================================== */
 .envelope-section {
   display: flex;
@@ -846,7 +887,7 @@ button:focus-visible,
   cursor: pointer;
   color: var(--snow);
   font-family: inherit;
-  transition: transform 0.24s var(--ease-out-expo);
+  transition: transform 0.22s var(--ease-out-expo);
 }
 
 .envelope-btn:hover {
@@ -865,7 +906,7 @@ button:focus-visible,
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 209, 102, 0.34) 0%, rgba(255, 209, 102, 0) 70%);
   pointer-events: none;
-  animation: envelopeBreath 3s ease-in-out infinite;
+  animation: envelopeBreath 2.8s ease-in-out infinite;
 }
 
 @keyframes envelopeBreath {
@@ -879,7 +920,6 @@ button:focus-visible,
   }
 }
 
-/* 立體信封結構 */
 .envelope-3d {
   position: relative;
   width: 162px;
@@ -910,7 +950,7 @@ button:focus-visible,
   flex-direction: column;
   gap: 8px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
-  transition: transform 0.5s var(--ease-out-expo);
+  transition: transform 0.36s var(--ease-out-expo);
   z-index: 2;
 }
 
@@ -961,7 +1001,7 @@ button:focus-visible,
   clip-path: polygon(0 0, 50% 100%, 100% 0);
   background: linear-gradient(180deg, #E63946 0%, #C42736 100%);
   transform-origin: top center;
-  transition: transform 0.42s var(--ease-out-expo);
+  transition: transform 0.32s var(--ease-out-expo);
   z-index: 4;
 }
 
@@ -975,17 +1015,19 @@ button:focus-visible,
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #FFE8A3 0%, #FFD166 55%, #D99B26 100%);
   color: #7D1A23;
-  font-size: 0.9rem;
-  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.38);
   z-index: 5;
-  transition: opacity 0.25s ease, transform 0.28s var(--ease-out-expo);
+  transition: opacity 0.2s ease, transform 0.22s var(--ease-out-expo);
 }
 
-/* 拆封展開動畫 */
+.wax-seal svg {
+  width: 15px;
+  height: 15px;
+}
+
 .envelope-btn.is-opening .envelope-flap {
   transform: rotateX(180deg);
   z-index: 1;
@@ -1013,10 +1055,10 @@ button:focus-visible,
   color: var(--snow-muted);
 }
 
-/* 頁尾低調重玩按鈕（符合 44px 高度觸控標準） */
+/* 頁尾低調重玩按鈕 */
 .reward-footer {
   margin-top: auto;
-  padding-top: 2px;
+  padding-top: 4px;
   text-align: center;
 }
 
@@ -1040,12 +1082,241 @@ button:focus-visible,
 }
 
 /* ==========================================================================
+   共用彈窗背景與專屬兌換券截圖 Modal
+   ========================================================================== */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 10, 24, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.voucher-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.voucher-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.voucher-modal-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 356px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transform: translateY(14px) scale(0.96);
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.voucher-modal.is-open .voucher-modal-wrap {
+  transform: translateY(0) scale(1);
+}
+
+.voucher-modal-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--snow-muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* 適合整張截圖珍藏的精緻兌換券票卡（票面上無任何關閉鈕干擾） */
+.voucher-full-card {
+  width: 100%;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #B52432 0%, #831724 58%, #63111C 100%);
+  border: 1.5px solid rgba(255, 226, 154, 0.6);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 240, 200, 0.32);
+  overflow: hidden;
+}
+
+.voucher-full-top {
+  padding: 24px 22px 18px;
+}
+
+.voucher-full-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.voucher-full-kicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-strong);
+}
+
+.voucher-full-badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 226, 154, 0.45);
+  background: rgba(255, 245, 214, 0.14);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #FFF4D4;
+}
+
+.voucher-full-recipient {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  color: rgba(255, 238, 218, 0.88);
+  letter-spacing: 0.04em;
+}
+
+.voucher-full-name {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #FFFFFF;
+}
+
+.voucher-full-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255, 245, 240, 0.92);
+}
+
+.voucher-full-divider {
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.full-dashed-line {
+  width: 100%;
+  border-top: 1.5px dashed rgba(255, 226, 154, 0.5);
+  margin: 0 14px;
+}
+
+.full-notch {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0A1024;
+  box-shadow: inset 0 0 0 1px rgba(255, 226, 154, 0.35);
+}
+
+.full-notch-left {
+  left: -11px;
+}
+
+.full-notch-right {
+  right: -11px;
+}
+
+.voucher-full-bottom {
+  padding: 14px 22px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.voucher-full-code-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.voucher-full-code-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 232, 185, 0.72);
+}
+
+.voucher-full-code {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-strong);
+}
+
+.voucher-full-seal {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold);
+  color: var(--gold-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: rotate(-7deg);
+  background: rgba(99, 17, 28, 0.55);
+  flex-shrink: 0;
+}
+
+.voucher-full-footer-bar {
+  padding: 11px 22px;
+  background: rgba(44, 7, 13, 0.45);
+  border-top: 1px solid rgba(255, 226, 154, 0.2);
+  text-align: center;
+}
+
+.voucher-full-footer {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #FFF4D4;
+}
+
+.voucher-close-btn {
+  min-height: 44px;
+  padding: 10px 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(248, 250, 252, 0.28);
+  background: rgba(15, 24, 48, 0.78);
+  color: var(--snow);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out-expo);
+}
+
+.voucher-close-btn:hover {
+  background: rgba(27, 42, 74, 0.92);
+  border-color: rgba(255, 209, 102, 0.5);
+}
+
+.voucher-close-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
    壓軸聖誕信 Modal
    ========================================================================== */
 .letter-modal {
   position: absolute;
   inset: 0;
-  z-index: 50;
+  z-index: 60;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1053,21 +1324,13 @@ button:focus-visible,
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.32s ease, visibility 0.32s ease;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
 }
 
 .letter-modal.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-}
-
-.letter-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(6, 10, 24, 0.8);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .letter-paper {
@@ -1089,8 +1352,8 @@ button:focus-visible,
     inset 0 0 0 7px rgba(196, 160, 102, 0.22);
   display: flex;
   flex-direction: column;
-  transform: translateY(20px) scale(0.95);
-  transition: transform 0.38s var(--ease-out-expo);
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.26s var(--ease-out-expo);
   z-index: 1;
 }
 
@@ -1098,7 +1361,6 @@ button:focus-visible,
   transform: translateY(0) scale(1);
 }
 
-/* 符合 44x44px 觸控熱區標準 */
 .close-letter-btn {
   position: absolute;
   top: 10px;
@@ -1131,12 +1393,16 @@ button:focus-visible,
 }
 
 .letter-ornament {
-  text-align: center;
-  font-size: 0.84rem;
-  letter-spacing: 0.4em;
+  display: flex;
+  justify-content: center;
   color: #B68734;
   margin-bottom: 12px;
   padding-inline: 36px;
+}
+
+.letter-ornament svg {
+  width: 120px;
+  height: 18px;
 }
 
 .letter-content-scroll {
@@ -1221,7 +1487,7 @@ button:focus-visible,
   color: #5C493E;
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 0.45s ease, transform 0.45s var(--ease-out-expo);
+  transition: opacity 0.26s ease, transform 0.26s var(--ease-out-expo);
 }
 
 .letter-signature.is-visible {
@@ -1254,20 +1520,22 @@ button:focus-visible,
 
 .after-click-message {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   line-height: 1.55;
   text-align: center;
   color: #8F222C;
   font-weight: 600;
   max-height: 0;
   opacity: 0;
+  transform: translateY(6px);
   overflow: hidden;
-  transition: opacity 0.4s ease, max-height 0.4s ease;
+  transition: opacity 0.2s var(--ease-out-expo), max-height 0.22s var(--ease-out-expo), transform 0.2s var(--ease-out-expo);
 }
 
 .after-click-message.is-visible {
   max-height: 120px;
   opacity: 1;
+  transform: translateY(0);
 }
 
 /* ==========================================================================
@@ -1275,7 +1543,7 @@ button:focus-visible,
    ========================================================================== */
 @media (max-height: 680px) {
   .intro-card {
-    padding: 26px 20px 22px;
+    padding: 22px 18px 18px;
   }
 
   .intro-star-emblem {
@@ -1311,6 +1579,14 @@ button:focus-visible,
     padding: 6px 15px 10px;
   }
 
+  .voucher-full-top {
+    padding: 18px 18px 14px;
+  }
+
+  .voucher-full-bottom {
+    padding: 10px 18px 14px;
+  }
+
   .envelope-section {
     padding-top: 4px;
     gap: 6px;
@@ -1343,7 +1619,6 @@ button:focus-visible,
 
 /* ==========================================================================
    減少動態偏好（Accessibility: prefers-reduced-motion）
-   保留狀態切換與回饋，柔和關閉持續晃動特效
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .intro-star-emblem,
@@ -1354,11 +1629,14 @@ button:focus-visible,
 
   .screen,
   .hud,
+  .gift-step,
   .flip-card-inner,
+  .voucher-modal,
+  .voucher-modal-wrap,
   .letter-modal,
   .letter-paper,
   .envelope-flap,
   .envelope-letter-peek {
-    transition-duration: 0.16s;
+    transition-duration: 0.14s;
   }
 }

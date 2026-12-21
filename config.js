@@ -1,7 +1,7 @@
 /**
  * 聖誕節 30 秒滑動接禮物互動網頁 — 統一客製化設定檔
  * ============================================================
- * 所有畫面上顯示的文字、稱呼、Emoji、禮物卡片與信件內容都在這裡。
+ * 所有畫面上顯示的文字、稱呼、卡片、兌換券與信件內容都在這裡。
  * 未來要送給對方時，只需要修改這個檔案中的文案即可完稿，不需動到程式邏輯。
  */
 
@@ -10,32 +10,35 @@ const GAME_CONFIG = {
   recipientName: "[對方的名字或暱稱]",
   introTitle: "聖誕節限定驚喜",
   introSubtitle: "左右滑動接住星星與禮物，集滿 100 分解鎖給你準備的東西",
-  startButtonText: "開始收集驚喜 🎄",
+  startButtonText: "開始收集驚喜",
 
-  // 遊戲視覺與專屬道具（之後可換成對方喜歡的動物或飲料 Emoji）
-  playerIcon: "🛷",
-  specialItemIcon: "☕",
+  // 遊戲視覺與專屬道具樣式（使用內建向量繪製，無 Emoji）
+  // playerStyle 可選："sleigh"（雪橇） | "giftbag"（聖誕袋）
+  // specialItemStyle 可選："cocoa"（熱可可杯） | "heart"（暖金愛心） | "star"（冬夜北極星）
+  playerStyle: "sleigh",
+  specialItemStyle: "cocoa",
   specialItemFloatText: "發現你的最愛！+15",
 
   // 遊戲中達標提示（不中斷遊戲的上方漂浮文字）
-  milestone30Toast: "✨ 解鎖第 1 份小禮物！開始下雪囉",
-  milestone65Toast: "🎄 聖誕樹點亮了！進入星光加倍時刻",
+  milestone30Toast: "解鎖第 1 份小禮物！開始下雪囉",
+  milestone65Toast: "聖誕樹全部點亮了！進入星光加倍時刻",
 
   // 禮物 1：30 分解鎖（小誇獎／小秘密佔位）
   gift1: {
-    badge: "30 分解鎖",
+    badge: "第 1 份驚喜 · 30 分解鎖",
     title: "一個小小秘密",
     content: "【這裡放你對他的小觀察，或是只有你們懂的梗，大約 2～3 句最剛好。】"
   },
 
   // 禮物 2：65 分解鎖（專屬兌換券佔位）
   gift2: {
-    badge: "65 分解鎖",
+    badge: "第 2 份驚喜 · 65 分解鎖",
     title: "冬季限定兌換券",
     voucherName: "【例：熱可可外送券 / 下次見面請客券】",
     voucherDesc: "【例：不限時間地點，隨時想喝或想見面都能使用】",
-    voucherFooter: "截圖傳給我即可生效 ✨",
-    voucherCode: "XMAS-2026-SPECIAL"
+    voucherFooter: "截圖傳給我即可生效",
+    voucherCode: "XMAS-2026-SPECIAL",
+    voucherRecipientPrefix: "專屬持有人："
   },
 
   // 終極大獎：100 分解鎖（你的主信件佔位）
@@ -48,25 +51,28 @@ const GAME_CONFIG = {
       "【第三段：這裡放溫暖的收尾，或輕輕約定接下來的相處。】"
     ],
     signature: "From [你的名字]",
-    actionButtonText: "收下這份聖誕心意 ✨",
+    actionButtonText: "收下這份聖誕心意",
     afterClickMessage: "【按鈕點完後跳出的小彩蛋字，例如：記得帶著你的兌換券來找我喔！】"
   },
 
   // 介面輔助文案（可依個人語氣微調，不改也完全適用）
   ui: {
-    pageTitle: "聖誕節限定驚喜 🎄",
+    pageTitle: "聖誕節限定驚喜",
     introHint: "單指左右滑動（電腦可用滑鼠或方向鍵）",
     scoreUnit: "分",
-    milestone100Toast: "🎉 集滿 100 分！所有聖誕驚喜都解鎖囉",
-    starlightBanner: "✨ 星光加倍時刻 ✨",
+    milestone100Toast: "集滿 100 分！所有聖誕驚喜都解鎖囉",
+    starlightBanner: "星光加倍時刻",
     rewardTitle: "聖誕驚喜全部解鎖",
-    rewardSubtitle: "每一份都可以點開細細看喔",
-    gift1TapHint: "點擊翻開小秘密",
-    gift1FlipBackHint: "點擊翻回正面",
-    gift2TapHint: "點擊蓋上專屬印章",
-    gift2StampedLabel: "已收藏",
-    finalBadge: "100 分壓軸大獎",
+    rewardSubtitle: "依序打開每一份準備給你的禮物",
+    gift1TapHint: "點擊翻開這份小秘密",
+    gift1FlipBackHint: "已拆開 · 點擊可翻回正面",
+    gift2TapHint: "點擊展開專屬兌換券（方便截圖保存）",
+    voucherModalHint: "可直接截圖保存這張專屬兌換券",
+    voucherSealText: "專屬生效",
+    voucherCloseText: "收起兌換券",
+    finalBadge: "壓軸大獎 · 100 分解鎖",
     envelopeHint: "點擊信封拆開閱讀",
+    nextGiftHintPrefix: "已解鎖進度：",
     skipTypewriterText: "點擊顯示全部",
     replayButtonText: "再玩一次",
     soundOnAria: "開啟音效",
