@@ -74,7 +74,6 @@ const GAME_CONFIG = {
     reopenVoucherText: "重看兌換券",
     finalBadge: "壓軸大獎",
     envelopeHint: "點擊信封拆開閱讀",
-    skipTypewriterText: "點擊顯示全部",
     replayButtonText: "再玩一次",
     soundOnAria: "開啟音效",
     soundOffAria: "靜音"

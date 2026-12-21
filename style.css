@@ -1424,7 +1424,6 @@ button:focus-visible,
   font-size: 0.95rem;
   line-height: 1.82;
   color: var(--paper-ink);
-  cursor: pointer;
 }
 
 .letter-body p {
@@ -1448,31 +1447,6 @@ button:focus-visible,
 @keyframes blinkCursor {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
-}
-
-.skip-typewriter-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  margin: 2px 0 8px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(180, 146, 92, 0.4);
-  background: rgba(255, 245, 224, 0.88);
-  color: #7D581B;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.skip-typewriter-btn:hover {
-  background: #FFF1D0;
-}
-
-.skip-typewriter-btn.is-hidden {
-  display: none;
 }
 
 .letter-signature {

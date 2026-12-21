@@ -239,7 +239,6 @@
     letterContentScroll: document.getElementById("letter-content-scroll"),
     letterGreeting: document.getElementById("letter-greeting"),
     letterBody: document.getElementById("letter-body"),
-    skipTypewriterBtn: document.getElementById("skip-typewriter-btn"),
     letterSignature: document.getElementById("letter-signature"),
     acceptLetterBtn: document.getElementById("accept-letter-btn"),
     afterClickMessage: document.getElementById("after-click-message")
@@ -298,7 +297,6 @@
 
     setText(el.letterGreeting, CFG.finalLetter.greeting);
     setText(el.letterSignature, CFG.finalLetter.signature);
-    setText(el.skipTypewriterBtn, UI.skipTypewriterText || "");
     setText(el.acceptLetterBtn, CFG.finalLetter.actionButtonText);
     setText(el.afterClickMessage, CFG.finalLetter.afterClickMessage);
   }
@@ -1871,7 +1869,6 @@
       p.textContent = text;
       el.letterBody.appendChild(p);
     });
-    el.skipTypewriterBtn.classList.add("is-hidden");
     el.letterSignature.classList.add("is-visible");
   }
 
@@ -1880,7 +1877,6 @@
     isTyping = true;
     el.letterBody.innerHTML = "";
     el.letterSignature.classList.remove("is-visible");
-    el.skipTypewriterBtn.classList.remove("is-hidden");
 
     const paragraphs = CFG.finalLetter.paragraphs || [];
     let pIdx = 0;
@@ -1897,7 +1893,6 @@
       if (pIdx >= paragraphs.length) {
         cursor.remove();
         isTyping = false;
-        el.skipTypewriterBtn.classList.add("is-hidden");
         el.letterSignature.classList.add("is-visible");
         keepLetterFollowingBottom();
         return;
@@ -1968,11 +1963,6 @@
   el.envelopeBtn.addEventListener("click", openEnvelopeAndLetter);
   el.closeLetterBtn.addEventListener("click", () => closeLetterModal());
   el.letterBackdrop.addEventListener("click", () => closeLetterModal());
-
-  el.skipTypewriterBtn.addEventListener("click", renderFullLetter);
-  el.letterBody.addEventListener("click", () => {
-    if (isTyping) renderFullLetter();
-  });
 
   el.acceptLetterBtn.addEventListener("click", () => {
     if (isTyping) renderFullLetter();
