@@ -89,7 +89,7 @@ const GAME_CONFIG = {
     giftScore: 10,
     specialScore: 15,
     // 打開第 1 份（空盒）後，延遲多久浮現第 2 份禮物（單位：毫秒）
-    gift2RevealDelayMs: 2200,
+    gift2RevealDelayMs: 3200,
     // 按完「收下這份聖誕心意」後，延遲多久自動關掉信件彈窗（單位：毫秒）
     acceptCloseDelayMs: 1200
   }
