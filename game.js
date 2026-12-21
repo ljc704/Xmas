@@ -190,10 +190,11 @@
     rewardScroll: document.getElementById("reward-scroll"),
     rewardTitle: document.getElementById("reward-title"),
     rewardSubtitle: document.getElementById("reward-subtitle"),
-    giftProgressText: document.getElementById("gift-progress-text"),
-    giftDot1: document.getElementById("gift-dot-1"),
-    giftDot2: document.getElementById("gift-dot-2"),
-    giftDot3: document.getElementById("gift-dot-3"),
+    giftTab1: document.getElementById("gift-tab-1"),
+    giftTab2: document.getElementById("gift-tab-2"),
+    giftTab3: document.getElementById("gift-tab-3"),
+    surprisesSection: document.getElementById("surprises-section"),
+    rewardAcceptedNote: document.getElementById("reward-accepted-note"),
 
     giftStep1: document.getElementById("gift-step-1"),
     giftStep2: document.getElementById("gift-step-2"),
@@ -263,6 +264,9 @@
 
     setText(el.rewardTitle, UI.rewardTitle || CFG.introTitle);
     setText(el.rewardSubtitle, UI.rewardSubtitle || "");
+    setText(el.giftTab1, UI.giftTab1 || "第 1 份");
+    setText(el.giftTab2, UI.giftTab2 || "第 2 份");
+    setText(el.giftTab3, UI.giftTab3 || "聖誕信");
 
     setText(el.gift1Badge, CFG.gift1.badge);
     setText(el.gift1Title, CFG.gift1.title);
@@ -292,6 +296,7 @@
     setText(el.finalBadge, UI.finalBadge || "");
     setText(el.envelopeLabel, CFG.finalLetter.envelopeLabel);
     setText(el.envelopeHint, UI.envelopeHint || "");
+    setText(el.rewardAcceptedNote, CFG.finalLetter.afterClickMessage);
     setText(el.replayBtn, UI.replayButtonText || "");
 
     setText(el.letterGreeting, CFG.finalLetter.greeting);
@@ -447,47 +452,101 @@
     el.starlightBanner.classList.toggle("is-active", state.milestone2Reached && state.mode === "playing");
   }
 
+  let gift2RevealTimer = null;
+  let acceptCloseTimer = null;
+  let activeGiftTab = 1;
+  let switchedToFinalOnce = false;
+
   function updateGiftProgressUi() {
-    const step = state.revealedGiftStep;
-    el.giftProgressText.textContent = `${UI.nextGiftHintPrefix || ""}${step} / 3`;
-    el.giftDot1.classList.toggle("is-active", step >= 1);
-    el.giftDot2.classList.toggle("is-active", step >= 2);
-    el.giftDot3.classList.toggle("is-active", step >= 3);
-  }
-
-  /* ==========================================================================
-     禮物依序呈現控制（步驟 1 → 2 → 3）
-     ========================================================================== */
-  function revealGiftStep(stepNumber, scrollIntoView = true) {
-    if (stepNumber <= state.revealedGiftStep) return;
-    state.revealedGiftStep = stepNumber;
-    updateGiftProgressUi();
-
-    const targetEl = stepNumber === 2 ? el.giftStep2 : stepNumber === 3 ? el.giftStep3 : null;
-    if (!targetEl) return;
-
-    sound.playRevealChime();
-    targetEl.hidden = false;
-    requestAnimationFrame(() => {
-      targetEl.classList.add("is-revealed");
-      if (scrollIntoView) {
-        setTimeout(() => {
-          targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }, 140);
-      }
+    const unlocked = state.revealedGiftStep;
+    const tabs = [
+      { btn: el.giftTab1, step: 1 },
+      { btn: el.giftTab2, step: 2 },
+      { btn: el.giftTab3, step: 3 }
+    ];
+    tabs.forEach(({ btn, step }) => {
+      if (!btn) return;
+      btn.disabled = unlocked < step;
+      btn.classList.toggle("is-active", activeGiftTab === step);
     });
   }
 
-  let gift2RevealTimer = null;
+  /* ==========================================================================
+     禮物依序呈現與免捲動切換（1 → 1+2 → 收掉前兩份、獨留第 3 份壓軸信封）
+     ========================================================================== */
+  function showGiftView(stepNumber, playSound = false) {
+    if (stepNumber > state.revealedGiftStep) return;
+    activeGiftTab = stepNumber;
+    updateGiftProgressUi();
+
+    if (stepNumber === 3) {
+      // 收起第 1、2 份，單獨在畫面中央呈現第 3 份立體聖誕信封（零捲動）
+      if (el.surprisesSection) el.surprisesSection.hidden = true;
+      el.giftStep3.hidden = false;
+      el.giftStep3.classList.remove("is-revealed");
+      if (playSound) sound.playRevealChime();
+      requestAnimationFrame(() => {
+        el.giftStep3.classList.add("is-revealed");
+      });
+    } else {
+      // 呈現第 1 份（以及已解鎖時的第 2 份）
+      el.giftStep3.classList.remove("is-revealed");
+      el.giftStep3.hidden = true;
+      if (el.surprisesSection) el.surprisesSection.hidden = false;
+
+      el.giftStep1.hidden = false;
+      el.giftStep1.classList.add("is-revealed");
+
+      if (state.revealedGiftStep >= 2) {
+        el.giftStep2.hidden = false;
+        requestAnimationFrame(() => {
+          el.giftStep2.classList.add("is-revealed");
+        });
+      } else {
+        el.giftStep2.classList.remove("is-revealed");
+        el.giftStep2.hidden = true;
+      }
+      if (playSound) sound.playUiChime();
+    }
+  }
+
+  function revealGiftStep(stepNumber, switchNow = true) {
+    if (stepNumber <= state.revealedGiftStep) return;
+    state.revealedGiftStep = stepNumber;
+
+    if (stepNumber === 2) {
+      activeGiftTab = 2;
+      updateGiftProgressUi();
+      sound.playRevealChime();
+      if (el.surprisesSection) el.surprisesSection.hidden = false;
+      el.giftStep2.hidden = false;
+      requestAnimationFrame(() => {
+        el.giftStep2.classList.add("is-revealed");
+      });
+    } else if (stepNumber === 3) {
+      updateGiftProgressUi();
+      if (switchNow) {
+        switchedToFinalOnce = true;
+        showGiftView(3, true);
+      }
+    }
+  }
 
   function resetRewardInteractions() {
     if (gift2RevealTimer) {
       clearTimeout(gift2RevealTimer);
       gift2RevealTimer = null;
     }
+    if (acceptCloseTimer) {
+      clearTimeout(acceptCloseTimer);
+      acceptCloseTimer = null;
+    }
     state.revealedGiftStep = 1;
+    activeGiftTab = 1;
+    switchedToFinalOnce = false;
     updateGiftProgressUi();
 
+    if (el.surprisesSection) el.surprisesSection.hidden = false;
     el.giftStep1.hidden = false;
     el.giftStep1.classList.add("is-revealed");
 
@@ -501,7 +560,7 @@
     el.gift1Card.setAttribute("aria-pressed", "false");
     el.envelopeBtn.classList.remove("is-opening");
     el.afterClickMessage.classList.remove("is-visible");
-    if (el.rewardScroll) el.rewardScroll.scrollTop = 0;
+    if (el.rewardAcceptedNote) el.rewardAcceptedNote.hidden = true;
   }
 
   /* ==========================================================================
@@ -1789,8 +1848,10 @@
       setTimeout(() => {
         if (!el.voucherModal.classList.contains("is-open")) {
           el.voucherModal.hidden = true;
-          if (wasOpen && state.revealedGiftStep === 3 && !el.giftStep3.hidden) {
-            el.giftStep3.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          // 看完並收起兌換券後，自動收掉前兩份、獨留第 3 份立體信封在中央登場
+          if (wasOpen && state.revealedGiftStep >= 3 && !switchedToFinalOnce) {
+            switchedToFinalOnce = true;
+            showGiftView(3, true);
           }
         }
       }, 240);
@@ -1813,6 +1874,10 @@
   }
 
   function closeLetterModal(immediate = false) {
+    if (acceptCloseTimer) {
+      clearTimeout(acceptCloseTimer);
+      acceptCloseTimer = null;
+    }
     stopTypewriter();
     el.letterModal.classList.remove("is-open");
     el.letterModal.setAttribute("aria-hidden", "true");
@@ -1914,6 +1979,10 @@
     el.muteBtn.setAttribute("aria-label", muted ? (UI.soundOnAria || "開啟音效") : (UI.soundOffAria || "靜音"));
   });
 
+  if (el.giftTab1) el.giftTab1.addEventListener("click", () => showGiftView(1, true));
+  if (el.giftTab2) el.giftTab2.addEventListener("click", () => showGiftView(2, true));
+  if (el.giftTab3) el.giftTab3.addEventListener("click", () => showGiftView(3, true));
+
   el.gift1Card.addEventListener("click", toggleGift1Flip);
   el.gift1Card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -1946,6 +2015,15 @@
     if (isTyping) renderFullLetter();
     triggerLoveSnowBurst();
     el.afterClickMessage.classList.add("is-visible");
+    if (el.rewardAcceptedNote) el.rewardAcceptedNote.hidden = false;
+
+    // 噴發彩蛋特效與顯示小字後自動關掉信件彈窗
+    if (acceptCloseTimer) clearTimeout(acceptCloseTimer);
+    const closeDelay = typeof GP.acceptCloseDelayMs === "number" ? GP.acceptCloseDelayMs : 1200;
+    acceptCloseTimer = setTimeout(() => {
+      acceptCloseTimer = null;
+      closeLetterModal();
+    }, closeDelay);
   });
 
   window.addEventListener("resize", resizeCanvases);

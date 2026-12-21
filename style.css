@@ -525,38 +525,32 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   階段三：通關拆禮物舞台（依序呈現）
+   階段三：通關拆禮物舞台（免捲動單頁置中展示）
    ========================================================================== */
 .reward-screen {
-  touch-action: pan-y;
+  touch-action: manipulation;
 }
 
-.reward-scroll {
+.reward-layout {
   width: 100%;
   height: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  padding: max(18px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 14px;
-}
-
-.reward-scroll::-webkit-scrollbar {
-  width: 0;
-  display: none;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .reward-header {
   text-align: center;
-  padding: 8px 54px 2px;
+  padding: 6px 54px 0;
+  flex-shrink: 0;
 }
 
 .reward-title {
-  margin: 0 0 4px;
-  font-size: clamp(1.22rem, 5.2vw, 1.38rem);
+  margin: 0 0 3px;
+  font-size: clamp(1.2rem, 5.2vw, 1.38rem);
   font-weight: 700;
   letter-spacing: 0.05em;
   color: var(--gold-strong);
@@ -565,63 +559,87 @@ button:focus-visible,
 
 .reward-subtitle {
   margin: 0 0 10px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--snow-muted);
 }
 
-/* 禮物依序解鎖進度指示 */
-.gift-progress-bar {
+/* 已解鎖禮物切換列（隨時可回看第 1、2 份或回到壓軸聖誕信） */
+.gift-tabs {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 12px;
+  gap: 6px;
+  padding: 4px;
   border-radius: var(--radius-pill);
-  background: rgba(11, 16, 38, 0.56);
-  border: 1px solid rgba(248, 250, 252, 0.14);
+  background: rgba(11, 16, 38, 0.62);
+  border: 1px solid rgba(248, 250, 252, 0.16);
 }
 
-.gift-progress-text {
+.gift-tab {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--snow-muted);
+  font-family: inherit;
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--snow-muted);
-  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, opacity 0.22s ease;
 }
 
-.gift-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+.gift-tab.is-active {
+  background: rgba(255, 209, 102, 0.22);
+  color: var(--gold-strong);
+  box-shadow: inset 0 0 0 1px rgba(255, 209, 102, 0.5);
 }
 
-.gift-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(248, 250, 252, 0.24);
-  transition: background-color 0.28s ease, transform 0.28s var(--ease-out-expo);
+.gift-tab:disabled {
+  opacity: 0.34;
+  cursor: default;
 }
 
-.gift-dot.is-active {
-  background: var(--gold);
-  transform: scale(1.18);
+.reward-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
 }
 
 .surprises-section {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
 }
 
 /* 依序呈現動畫 */
 .gift-step {
   opacity: 0;
-  transform: translateY(18px) scale(0.98);
-  transition: opacity 0.42s var(--ease-out-expo), transform 0.42s var(--ease-out-expo);
+  transform: translateY(14px) scale(0.98);
+  transition: opacity 0.38s var(--ease-out-expo), transform 0.38s var(--ease-out-expo);
 }
 
 .gift-step.is-revealed {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+
+.reward-accepted-note {
+  margin: 6px 0 0;
+  max-width: 310px;
+  padding: 9px 16px;
+  border-radius: 14px;
+  background: rgba(11, 16, 38, 0.68);
+  border: 1px solid rgba(255, 209, 102, 0.42);
+  color: var(--gold-strong);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  text-align: center;
+  animation: cardFloatIn 0.36s var(--ease-out-expo) both;
 }
 
 .unlock-badge {
@@ -1555,10 +1573,14 @@ button:focus-visible,
     margin-bottom: 20px;
   }
 
-  .reward-scroll {
-    gap: 10px;
-    padding-top: max(14px, env(safe-area-inset-top));
-    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  .reward-layout {
+    gap: 8px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .reward-subtitle {
+    margin-bottom: 8px;
   }
 
   .surprises-section {
@@ -1566,16 +1588,16 @@ button:focus-visible,
   }
 
   .flip-card-face {
-    min-height: 112px;
-    padding: 12px 15px;
+    min-height: 104px;
+    padding: 11px 14px;
   }
 
   .voucher-main {
-    padding: 12px 15px 10px;
+    padding: 11px 14px 9px;
   }
 
   .voucher-stub {
-    padding: 6px 15px 10px;
+    padding: 6px 14px 9px;
   }
 
   .voucher-full-top {

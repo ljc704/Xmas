@@ -23,18 +23,18 @@ const GAME_CONFIG = {
   milestone30Toast: "解鎖第 1 份小禮物！開始下雪囉",
   milestone65Toast: "聖誕樹全部點亮了！進入星光加倍時刻",
 
-  // 禮物 1：30 分解鎖（小小惡作劇：打開發現是空的，接著呈現第 2、3 份真禮物）
+  // 禮物 1（小小惡作劇：打開發現是空的，接著呈現第 2、3 份真禮物）
   gift1: {
-    badge: "第 1 份驚喜 · 30 分解鎖",
+    badge: "第 1 份驚喜",
     title: "神祕聖誕禮盒",
     backTitle: "空的。",
-    content: "抱歉，這盒被我吃掉了。往下滑，下面那兩份我沒動過。"
+    content: "抱歉，這盒被我吃掉了。沒關係，剩下那兩份我沒動過。"
   },
 
-  // 禮物 2：65 分解鎖（專屬兌換券佔位）
+  // 禮物 2（專屬兌換券佔位）
   gift2: {
-    badge: "第 2 份驚喜 · 65 分解鎖",
-    title: "冬季限定兌換券",
+    badge: "第 2 份驚喜",
+    title: "兌換券",
     voucherName: "【例：熱可可外送券 / 下次見面請客券】",
     voucherDesc: "【例：不限時間地點，隨時想喝或想見面都能使用】",
     voucherFooter: "截圖傳給我即可生效",
@@ -42,7 +42,7 @@ const GAME_CONFIG = {
     voucherRecipientPrefix: "專屬持有人："
   },
 
-  // 終極大獎：100 分解鎖（你的主信件佔位）
+  // 終極大獎（你的主信件佔位）
   finalLetter: {
     envelopeLabel: "給 [對方的名字] 的聖誕信",
     greeting: "Dear [對方的名字]：",
@@ -65,22 +65,24 @@ const GAME_CONFIG = {
     starlightBanner: "星光加倍時刻",
     rewardTitle: "聖誕驚喜全部解鎖",
     rewardSubtitle: "依序打開每一份準備給你的禮物",
+    giftTab1: "第 1 份",
+    giftTab2: "第 2 份",
+    giftTab3: "聖誕信",
     gift1TapHint: "點擊拆開這份神祕禮盒",
-    gift1FlipBackHint: "往下看下一份才是真的",
-    gift2TapHint: "點擊展開專屬兌換券（方便截圖保存）",
+    gift1FlipBackHint: "等一下，下一份才是真的",
+    gift2TapHint: "點開完整兌換券（方便截圖）",
     voucherModalHint: "可直接截圖保存這張專屬兌換券",
     voucherSealText: "專屬生效",
     voucherCloseText: "收起兌換券",
-    finalBadge: "壓軸大獎 · 100 分解鎖",
+    finalBadge: "壓軸大獎",
     envelopeHint: "點擊信封拆開閱讀",
-    nextGiftHintPrefix: "已解鎖進度：",
     skipTypewriterText: "點擊顯示全部",
     replayButtonText: "再玩一次",
     soundOnAria: "開啟音效",
     soundOffAria: "靜音"
   },
 
-  // 遊戲節奏數值微調（預設已調校至 25～30 秒輕鬆通關）
+  // 遊戲節奏與互動時間設定
   gameplay: {
     targetScore: 100,
     milestone1Score: 30,
@@ -88,8 +90,10 @@ const GAME_CONFIG = {
     starScore: 5,
     giftScore: 10,
     specialScore: 15,
-    // 打開第 1 份（空盒）後，延遲多久才浮現第 2 份禮物（單位：毫秒）
-    gift2RevealDelayMs: 2200
+    // 打開第 1 份（空盒）後，延遲多久浮現第 2 份禮物（單位：毫秒）
+    gift2RevealDelayMs: 2200,
+    // 按完「收下這份聖誕心意」後，延遲多久自動關掉信件彈窗（單位：毫秒）
+    acceptCloseDelayMs: 1200
   }
 };
 
