@@ -7,7 +7,7 @@
   <meta name="description" content="聖誕節 30 秒滑動接禮物互動網頁" />
   <title>聖誕節限定驚喜</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1026'/%3E%3Cpath d='M32 10L37 27L54 32L37 37L32 54L27 37L10 32L27 27Z' fill='%23FFD166'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=20261221e" />
+  <link rel="stylesheet" href="style.css?v=20261221f" />
 </head>
 <body>
   <div class="desktop-backdrop" aria-hidden="true"></div>
@@ -119,16 +119,11 @@
         <header class="reward-header">
           <h2 id="reward-title" class="reward-title"></h2>
           <p id="reward-subtitle" class="reward-subtitle"></p>
-          <nav class="gift-tabs" id="gift-tabs" aria-label="已解鎖禮物切換">
-            <button type="button" class="gift-tab is-active" id="gift-tab-1" data-step="1"></button>
-            <button type="button" class="gift-tab" id="gift-tab-2" data-step="2" disabled></button>
-            <button type="button" class="gift-tab" id="gift-tab-3" data-step="3" disabled></button>
-          </nav>
         </header>
 
         <!-- 中央禮物展示舞台（自動置中，無需捲動） -->
         <div class="reward-stage" id="reward-stage">
-          <!-- 禮物 1 & 2 區（第 3 份登場時自動收起，點擊上方分頁可隨時回看） -->
+          <!-- 禮物 1 & 2 區（第 3 份登場時自動收起） -->
           <div class="surprises-section" id="surprises-section">
             <!-- 步驟 1：空盒反差翻牌卡片 -->
             <div id="gift-step-1" class="gift-step is-revealed">
@@ -231,8 +226,9 @@
           </div>
         </div>
 
-        <!-- 頁尾低調重玩按鈕 -->
+        <!-- 頁尾低調操作按鈕 -->
         <footer class="reward-footer">
+          <button id="reopen-voucher-btn" class="replay-btn" type="button" hidden></button>
           <button id="replay-btn" class="replay-btn" type="button"></button>
         </footer>
       </div>
@@ -330,7 +326,7 @@
     <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
   </main>
 
-  <script src="config.js?v=20261221e"></script>
-  <script src="game.js?v=20261221e"></script>
+  <script src="config.js?v=20261221f"></script>
+  <script src="game.js?v=20261221f"></script>
 </body>
 </html>

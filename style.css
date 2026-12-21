@@ -558,46 +558,9 @@ button:focus-visible,
 }
 
 .reward-subtitle {
-  margin: 0 0 10px;
-  font-size: 0.82rem;
+  margin: 0;
+  font-size: 0.84rem;
   color: var(--snow-muted);
-}
-
-/* 已解鎖禮物切換列（隨時可回看第 1、2 份或回到壓軸聖誕信） */
-.gift-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px;
-  border-radius: var(--radius-pill);
-  background: rgba(11, 16, 38, 0.62);
-  border: 1px solid rgba(248, 250, 252, 0.16);
-}
-
-.gift-tab {
-  min-height: 32px;
-  padding: 4px 12px;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--snow-muted);
-  font-family: inherit;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  transition: background-color 0.22s ease, color 0.22s ease, opacity 0.22s ease;
-}
-
-.gift-tab.is-active {
-  background: rgba(255, 209, 102, 0.22);
-  color: var(--gold-strong);
-  box-shadow: inset 0 0 0 1px rgba(255, 209, 102, 0.5);
-}
-
-.gift-tab:disabled {
-  opacity: 0.34;
-  cursor: default;
 }
 
 .reward-stage {
@@ -1072,11 +1035,15 @@ button:focus-visible,
   color: var(--snow-muted);
 }
 
-/* 頁尾低調重玩按鈕 */
+/* 頁尾低調操作按鈕 */
 .reward-footer {
   margin-top: auto;
   padding-top: 4px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .replay-btn {
@@ -1415,6 +1382,7 @@ button:focus-visible,
   color: #B68734;
   margin-bottom: 12px;
   padding-inline: 36px;
+  flex-shrink: 0;
 }
 
 .letter-ornament svg {
@@ -1426,9 +1394,21 @@ button:focus-visible,
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 4px 2px 8px;
+  padding: 4px 6px 8px 2px;
   flex: 1 1 auto;
+  min-height: 0;
   touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 146, 92, 0.45) transparent;
+}
+
+.letter-content-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.letter-content-scroll::-webkit-scrollbar-thumb {
+  background: rgba(180, 146, 92, 0.45);
+  border-radius: 4px;
 }
 
 .letter-greeting {
@@ -1520,6 +1500,7 @@ button:focus-visible,
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .accept-btn {
