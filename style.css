@@ -1,0 +1,1364 @@
+/* ==========================================================================
+   聖誕節 30 秒滑動接禮物互動網頁 — 視覺樣式表
+   配色：深邃冬夜 (#0B1026 → #1B2A4A)、暖金星光 (#FFD166)、
+         聖誕紅 (#E63946)、雪白 (#F8FAFC) 搭配毛玻璃質感
+   ========================================================================== */
+
+:root {
+  --bg-night-top: #0B1026;
+  --bg-night-bottom: #1B2A4A;
+  --gold: #FFD166;
+  --gold-soft: rgba(255, 209, 102, 0.2);
+  --gold-strong: #FFE29A;
+  --crimson: #E63946;
+  --crimson-deep: #B82532;
+  --snow: #F8FAFC;
+  --snow-muted: rgba(248, 250, 252, 0.8);
+  --snow-faint: rgba(248, 250, 252, 0.62);
+
+  --glass-bg: rgba(17, 27, 54, 0.62);
+  --glass-bg-strong: rgba(15, 24, 48, 0.78);
+  --glass-border: rgba(248, 250, 252, 0.18);
+  --glass-highlight: rgba(255, 244, 214, 0.14);
+
+  --paper-bg: #FCF8F0;
+  --paper-ink: #2A2421;
+  --paper-muted: #6C5F58;
+  --paper-border: rgba(180, 146, 92, 0.34);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #060917;
+  color: var(--snow);
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 鍵盤焦點無障礙指示 */
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 桌面版外圍柔和夜空背景 */
+.desktop-backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 209, 102, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 82%, rgba(230, 57, 70, 0.08), transparent 45%),
+    linear-gradient(160deg, #050814 0%, #0D1630 55%, #121F3B 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 9:16 手機比例主容器（相容舊版瀏覽器 vh 與現代 dvh） */
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 430px;
+  background: linear-gradient(180deg, var(--bg-night-top) 0%, var(--bg-night-bottom) 100%);
+  overflow: hidden;
+  z-index: 1;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+@media (min-width: 481px) {
+  .app-shell {
+    height: min(860px, 94vh);
+    height: min(860px, 94dvh);
+    border-radius: 28px;
+    box-shadow:
+      0 28px 80px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(255, 255, 255, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* 主 Canvas 畫布 */
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  z-index: 1;
+}
+
+/* 彩蛋雪花與愛心畫布 */
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* 右上角靜音按鈕（符合 44x44px 觸控熱區標準） */
+.mute-btn {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(11, 16, 38, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--snow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(4, 8, 22, 0.35);
+  transition: transform 0.2s var(--ease-out-expo), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.mute-btn:hover {
+  background: rgba(27, 42, 74, 0.76);
+  border-color: rgba(255, 209, 102, 0.45);
+}
+
+.mute-btn:active {
+  transform: scale(0.92);
+}
+
+.mute-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.mute-btn .icon-sound-off {
+  display: none;
+}
+
+.mute-btn.is-muted .icon-sound-on {
+  display: none;
+}
+
+.mute-btn.is-muted .icon-sound-off {
+  display: block;
+  color: var(--snow-faint);
+}
+
+/* 通用畫面層 */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s ease;
+}
+
+.screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   階段一：開場封面（Intro Screen）
+   ========================================================================== */
+.intro-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+}
+
+.intro-card {
+  width: 100%;
+  max-width: 344px;
+  padding: 28px 22px 24px;
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+  animation: cardFloatIn 0.65s var(--ease-out-expo) both;
+}
+
+@keyframes cardFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.intro-star-emblem {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: starBreathing 3.4s ease-in-out infinite;
+}
+
+.intro-star-emblem svg {
+  width: 46px;
+  height: 46px;
+}
+
+@keyframes starBreathing {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.07) rotate(6deg);
+  }
+}
+
+.intro-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 6.2vw, 1.72rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  color: var(--snow);
+  text-shadow: 0 2px 10px rgba(4, 8, 22, 0.55);
+}
+
+.intro-subtitle {
+  margin: 0 0 26px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--snow-muted);
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 22px;
+  border: 1px solid rgba(255, 245, 214, 0.45);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #FFD166 0%, #F4B942 52%, #E89F2F 100%);
+  color: #1A140B;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow:
+    0 12px 26px rgba(4, 8, 22, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease, filter 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 30px rgba(4, 8, 22, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  filter: brightness(1.04);
+}
+
+.primary-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.start-btn {
+  animation: btnWarmShimmer 3s ease-in-out infinite;
+}
+
+@keyframes btnWarmShimmer {
+  0%, 100% {
+    filter: brightness(1);
+    border-color: rgba(255, 245, 214, 0.45);
+  }
+  50% {
+    filter: brightness(1.06);
+    border-color: rgba(255, 250, 232, 0.85);
+  }
+}
+
+.intro-hint {
+  margin: 16px 0 0;
+  font-size: 0.8rem;
+  color: var(--snow-faint);
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   階段二：遊戲上方狀態列（HUD）
+   ========================================================================== */
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: max(12px, env(safe-area-inset-top)) 68px 10px 16px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+}
+
+.hud.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hud-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  min-height: 36px;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 16, 38, 0.65);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 12px rgba(4, 8, 22, 0.3);
+}
+
+.score-star {
+  color: var(--gold);
+  font-size: 0.85rem;
+  margin-right: 2px;
+}
+
+.score-value {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.score-sep,
+.score-target,
+.score-unit {
+  font-size: 0.8rem;
+  color: var(--snow-muted);
+}
+
+.starlight-banner {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 209, 102, 0.2);
+  border: 1px solid rgba(255, 209, 102, 0.62);
+  color: var(--gold-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo);
+  white-space: nowrap;
+}
+
+.starlight-banner.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.progress-wrapper {
+  position: relative;
+  padding-top: 4px;
+  padding-bottom: 20px;
+  margin-right: 14px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(248, 250, 252, 0.16);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #E63946 0%, #F4A261 48%, #FFD166 100%);
+  transition: width 0.24s var(--ease-out-expo);
+}
+
+.milestone-marker {
+  position: absolute;
+  top: -6px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.milestone-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  background: rgba(15, 24, 48, 0.92);
+  border: 1.5px solid rgba(248, 250, 252, 0.26);
+  filter: grayscale(0.85) brightness(0.7);
+  transition: transform 0.32s var(--ease-out-expo), filter 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.milestone-num {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--snow-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.milestone-marker.is-unlocked .milestone-icon {
+  filter: none;
+  background: rgba(255, 209, 102, 0.28);
+  border-color: var(--gold);
+  box-shadow: 0 4px 10px rgba(4, 8, 22, 0.45);
+  animation: milestonePop 0.45s var(--ease-out-expo);
+}
+
+.milestone-marker.is-unlocked .milestone-num {
+  color: var(--gold);
+}
+
+@keyframes milestonePop {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1.06); }
+}
+
+/* 不中斷遊戲的上方漂浮 Toast */
+.game-toast {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translate(-50%, -12px) scale(0.96);
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 22, 46, 0.88);
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  box-shadow: 0 12px 28px rgba(4, 8, 22, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--gold-strong);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.32s var(--ease-out-expo);
+  z-index: 25;
+}
+
+.game-toast.is-showing {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* ==========================================================================
+   階段三：通關拆禮物舞台（Reward Stage）
+   ========================================================================== */
+.reward-screen {
+  touch-action: pan-y;
+}
+
+.reward-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: max(18px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reward-scroll::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+/* 預留左右 54px，確保在任何窄螢幕皆不與右上角靜音鈕重疊 */
+.reward-header {
+  text-align: center;
+  padding: 8px 54px 2px;
+}
+
+.reward-title {
+  margin: 0 0 4px;
+  font-size: clamp(1.22rem, 5.2vw, 1.38rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold-strong);
+  text-shadow: 0 2px 10px rgba(4, 8, 22, 0.55);
+}
+
+.reward-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--snow-muted);
+}
+
+.surprises-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.unlock-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 209, 102, 0.16);
+  border: 1px solid rgba(255, 209, 102, 0.38);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* 禮物 1：3D 翻牌卡片（採 CSS Grid 疊層，自動依文案高度延伸不裁切） */
+.flip-card {
+  width: 100%;
+  perspective: 1100px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  display: grid;
+  width: 100%;
+  transition: transform 0.65s var(--ease-out-expo);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: 128px;
+  padding: 15px 18px;
+  border-radius: var(--radius-lg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 26px rgba(4, 8, 22, 0.36);
+}
+
+.flip-card-front {
+  background: linear-gradient(145deg, rgba(28, 43, 82, 0.76), rgba(14, 22, 46, 0.82));
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, rgba(46, 36, 26, 0.9), rgba(24, 28, 52, 0.92));
+  border-color: rgba(255, 209, 102, 0.42);
+}
+
+.card-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-glyph {
+  font-size: 1.35rem;
+}
+
+.card-glyph-small {
+  color: var(--gold);
+  font-size: 0.95rem;
+}
+
+.card-title {
+  margin: 4px 0 2px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--snow);
+  letter-spacing: 0.03em;
+}
+
+.back-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.secret-content {
+  margin: 4px 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--snow);
+}
+
+.card-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+
+.card-hint.subtle {
+  color: var(--snow-faint);
+  text-align: right;
+}
+
+/* 禮物 2：聖誕專屬兌換券 */
+.voucher-ticket {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(168, 36, 49, 0.88) 0%, rgba(114, 24, 38, 0.92) 100%);
+  border: 1px solid rgba(255, 209, 102, 0.4);
+  box-shadow:
+    0 14px 28px rgba(4, 8, 22, 0.4),
+    inset 0 1px 0 rgba(255, 232, 180, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-out-expo);
+}
+
+.voucher-ticket:active {
+  transform: scale(0.985);
+}
+
+.voucher-main {
+  position: relative;
+  padding: 15px 18px 13px;
+}
+
+.voucher-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.voucher-badge {
+  background: rgba(255, 245, 214, 0.18);
+  border-color: rgba(255, 226, 154, 0.45);
+  color: #FFF4D4;
+}
+
+.voucher-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 236, 195, 0.94);
+  letter-spacing: 0.05em;
+}
+
+.voucher-name {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.4;
+}
+
+/* 使用 margin-right 為右側蓋章保留實體空間，確保零重疊 */
+.voucher-desc {
+  margin: 0 84px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: rgba(255, 245, 240, 0.9);
+}
+
+.voucher-stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: rotate(-10deg) scale(1.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.34s var(--ease-out-expo);
+  background: rgba(114, 24, 38, 0.7);
+}
+
+.voucher-ticket.is-stamped .voucher-stamp {
+  opacity: 1;
+  transform: rotate(-10deg) scale(1);
+}
+
+.voucher-divider {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.dashed-line {
+  width: 100%;
+  border-top: 1.5px dashed rgba(255, 226, 154, 0.44);
+  margin: 0 12px;
+}
+
+.notch {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #131F3C;
+  box-shadow: inset 0 0 0 1px rgba(255, 209, 102, 0.22);
+}
+
+.notch-left {
+  left: -9px;
+}
+
+.notch-right {
+  right: -9px;
+}
+
+.voucher-stub {
+  padding: 8px 18px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.voucher-code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-strong);
+}
+
+.voucher-footer {
+  font-size: 0.78rem;
+  color: rgba(255, 245, 240, 0.92);
+}
+
+/* ==========================================================================
+   中央壓軸大獎：立體聖誕信封（去除多餘外層卡片框，呈現純淨漂浮信封）
+   ========================================================================== */
+.envelope-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 2px;
+  gap: 8px;
+}
+
+.final-badge {
+  background: rgba(255, 209, 102, 0.2);
+  border-color: rgba(255, 209, 102, 0.55);
+  color: var(--gold-strong);
+}
+
+.envelope-btn {
+  position: relative;
+  width: 100%;
+  padding: 12px 16px 10px;
+  border-radius: 20px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--snow);
+  font-family: inherit;
+  transition: transform 0.24s var(--ease-out-expo);
+}
+
+.envelope-btn:hover {
+  transform: translateY(-2px);
+}
+
+.envelope-btn:active {
+  transform: scale(0.98);
+}
+
+.envelope-glow {
+  position: absolute;
+  top: 12px;
+  width: 184px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 209, 102, 0.34) 0%, rgba(255, 209, 102, 0) 70%);
+  pointer-events: none;
+  animation: envelopeBreath 3s ease-in-out infinite;
+}
+
+@keyframes envelopeBreath {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* 立體信封結構 */
+.envelope-3d {
+  position: relative;
+  width: 162px;
+  height: 104px;
+  margin-top: 2px;
+  perspective: 600px;
+  filter: drop-shadow(0 14px 20px rgba(4, 8, 22, 0.55));
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #9C1F2B 0%, #7E1722 100%);
+  border: 1px solid rgba(255, 209, 102, 0.38);
+}
+
+.envelope-letter-peek {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  height: 76px;
+  border-radius: 6px;
+  background: var(--paper-bg);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.5s var(--ease-out-expo);
+  z-index: 2;
+}
+
+.peek-line {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(180, 146, 92, 0.35);
+}
+
+.peek-line.short {
+  width: 64%;
+}
+
+.envelope-pocket-left,
+.envelope-pocket-right,
+.envelope-pocket-bottom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.envelope-pocket-left {
+  clip-path: polygon(0 0, 52% 54%, 0 100%);
+  background: linear-gradient(135deg, #D12F3E 0%, #B32331 100%);
+  border-radius: 10px 0 0 10px;
+}
+
+.envelope-pocket-right {
+  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+  background: linear-gradient(225deg, #C72B3A 0%, #A61F2D 100%);
+  border-radius: 0 10px 10px 0;
+}
+
+.envelope-pocket-bottom {
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  background: linear-gradient(180deg, #DC3545 0%, #B72432 100%);
+  border-radius: 0 0 10px 10px;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58px;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  background: linear-gradient(180deg, #E63946 0%, #C42736 100%);
+  transform-origin: top center;
+  transition: transform 0.42s var(--ease-out-expo);
+  z-index: 4;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFE8A3 0%, #FFD166 55%, #D99B26 100%);
+  color: #7D1A23;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.38);
+  z-index: 5;
+  transition: opacity 0.25s ease, transform 0.28s var(--ease-out-expo);
+}
+
+/* 拆封展開動畫 */
+.envelope-btn.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-btn.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+.envelope-btn.is-opening .envelope-letter-peek {
+  transform: translateY(-28px);
+}
+
+.envelope-label {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--gold-strong);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.envelope-hint {
+  font-size: 0.8rem;
+  color: var(--snow-muted);
+}
+
+/* 頁尾低調重玩按鈕（符合 44px 高度觸控標準） */
+.reward-footer {
+  margin-top: auto;
+  padding-top: 2px;
+  text-align: center;
+}
+
+.replay-btn {
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(248, 250, 252, 0.22);
+  background: rgba(11, 16, 38, 0.44);
+  color: var(--snow-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.replay-btn:hover {
+  color: var(--snow);
+  border-color: rgba(255, 209, 102, 0.45);
+  background: rgba(27, 42, 74, 0.62);
+}
+
+/* ==========================================================================
+   壓軸聖誕信 Modal
+   ========================================================================== */
+.letter-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.letter-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.letter-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 10, 24, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.letter-paper {
+  position: relative;
+  width: 100%;
+  max-width: 374px;
+  max-height: 86vh;
+  max-height: 86dvh;
+  padding: 26px 22px 20px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 209, 102, 0.14), transparent 46%),
+    linear-gradient(180deg, #FFFDF8 0%, var(--paper-bg) 100%);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-border);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.58),
+    inset 0 0 0 6px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 7px rgba(196, 160, 102, 0.22);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.38s var(--ease-out-expo);
+  z-index: 1;
+}
+
+.letter-modal.is-open .letter-paper {
+  transform: translateY(0) scale(1);
+}
+
+/* 符合 44x44px 觸控熱區標準 */
+.close-letter-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(108, 95, 88, 0.22);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--paper-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out-expo);
+}
+
+.close-letter-btn:hover {
+  background: #FFFFFF;
+  color: var(--paper-ink);
+}
+
+.close-letter-btn:active {
+  transform: scale(0.92);
+}
+
+.close-letter-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.letter-ornament {
+  text-align: center;
+  font-size: 0.84rem;
+  letter-spacing: 0.4em;
+  color: #B68734;
+  margin-bottom: 12px;
+  padding-inline: 36px;
+}
+
+.letter-content-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 8px;
+  flex: 1 1 auto;
+  touch-action: pan-y;
+}
+
+.letter-greeting {
+  margin: 0 42px 14px 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #8F222C;
+}
+
+.letter-body {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.82;
+  color: var(--paper-ink);
+  cursor: pointer;
+}
+
+.letter-body p {
+  margin: 0 0 12px;
+}
+
+.letter-body p:last-child {
+  margin-bottom: 6px;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background-color: #B88635;
+  animation: blinkCursor 0.8s step-end infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.skip-typewriter-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 2px 0 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(180, 146, 92, 0.4);
+  background: rgba(255, 245, 224, 0.88);
+  color: #7D581B;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.skip-typewriter-btn:hover {
+  background: #FFF1D0;
+}
+
+.skip-typewriter-btn.is-hidden {
+  display: none;
+}
+
+.letter-signature {
+  margin: 12px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-align: right;
+  color: #5C493E;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.45s var(--ease-out-expo);
+}
+
+.letter-signature.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-actions {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(180, 146, 92, 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.accept-btn {
+  border-color: rgba(255, 226, 226, 0.3);
+  background: linear-gradient(135deg, #E63946 0%, #C72936 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
+  font-size: 0.96rem;
+  padding: 13px 20px;
+}
+
+.accept-btn:hover {
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.32);
+}
+
+.after-click-message {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: center;
+  color: #8F222C;
+  font-weight: 600;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.4s ease, max-height 0.4s ease;
+}
+
+.after-click-message.is-visible {
+  max-height: 120px;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   短螢幕自適應（涵蓋 LINE / IG 內建瀏覽器 375x600 與小型手機 360x640）
+   ========================================================================== */
+@media (max-height: 680px) {
+  .intro-card {
+    padding: 26px 20px 22px;
+  }
+
+  .intro-star-emblem {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+  }
+
+  .intro-subtitle {
+    margin-bottom: 20px;
+  }
+
+  .reward-scroll {
+    gap: 10px;
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .surprises-section {
+    gap: 10px;
+  }
+
+  .flip-card-face {
+    min-height: 112px;
+    padding: 12px 15px;
+  }
+
+  .voucher-main {
+    padding: 12px 15px 10px;
+  }
+
+  .voucher-stub {
+    padding: 6px 15px 10px;
+  }
+
+  .envelope-section {
+    padding-top: 4px;
+    gap: 6px;
+  }
+
+  .envelope-btn {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  .envelope-3d {
+    width: 146px;
+    height: 94px;
+  }
+
+  .envelope-flap {
+    height: 52px;
+  }
+
+  .wax-seal {
+    top: 38px;
+  }
+
+  .letter-paper {
+    padding: 22px 18px 16px;
+    max-height: 90vh;
+    max-height: 90dvh;
+  }
+}
+
+/* ==========================================================================
+   減少動態偏好（Accessibility: prefers-reduced-motion）
+   保留狀態切換與回饋，柔和關閉持續晃動特效
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .intro-star-emblem,
+  .start-btn,
+  .envelope-glow {
+    animation: none;
+  }
+
+  .screen,
+  .hud,
+  .flip-card-inner,
+  .letter-modal,
+  .letter-paper,
+  .envelope-flap,
+  .envelope-letter-peek {
+    transition-duration: 0.16s;
+  }
+}

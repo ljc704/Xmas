@@ -1,0 +1,85 @@
+/**
+ * 聖誕節 30 秒滑動接禮物互動網頁 — 統一客製化設定檔
+ * ============================================================
+ * 所有畫面上顯示的文字、稱呼、Emoji、禮物卡片與信件內容都在這裡。
+ * 未來要送給對方時，只需要修改這個檔案中的文案即可完稿，不需動到程式邏輯。
+ */
+
+const GAME_CONFIG = {
+  // 基本設定
+  recipientName: "[對方的名字或暱稱]",
+  introTitle: "聖誕節限定驚喜",
+  introSubtitle: "左右滑動接住星星與禮物，集滿 100 分解鎖給你準備的東西",
+  startButtonText: "開始收集驚喜 🎄",
+
+  // 遊戲視覺與專屬道具（之後可換成對方喜歡的動物或飲料 Emoji）
+  playerIcon: "🛷",
+  specialItemIcon: "☕",
+  specialItemFloatText: "發現你的最愛！+15",
+
+  // 遊戲中達標提示（不中斷遊戲的上方漂浮文字）
+  milestone30Toast: "✨ 解鎖第 1 份小禮物！開始下雪囉",
+  milestone65Toast: "🎄 聖誕樹點亮了！進入星光加倍時刻",
+
+  // 禮物 1：30 分解鎖（小誇獎／小秘密佔位）
+  gift1: {
+    badge: "30 分解鎖",
+    title: "一個小小秘密",
+    content: "【這裡放你對他的小觀察，或是只有你們懂的梗，大約 2～3 句最剛好。】"
+  },
+
+  // 禮物 2：65 分解鎖（專屬兌換券佔位）
+  gift2: {
+    badge: "65 分解鎖",
+    title: "冬季限定兌換券",
+    voucherName: "【例：熱可可外送券 / 下次見面請客券】",
+    voucherDesc: "【例：不限時間地點，隨時想喝或想見面都能使用】",
+    voucherFooter: "截圖傳給我即可生效 ✨",
+    voucherCode: "XMAS-2026-SPECIAL"
+  },
+
+  // 終極大獎：100 分解鎖（你的主信件佔位）
+  finalLetter: {
+    envelopeLabel: "給 [對方的名字] 的聖誕信",
+    greeting: "Dear [對方的名字]：",
+    paragraphs: [
+      "【第一段：這裡放輕鬆的開場，例如最近變冷了、想到聖誕節就想做個小東西給你。】",
+      "【第二段：這裡放你最想跟他說的話，寫一點這陣子相處開心的地方，或對他的在意。】",
+      "【第三段：這裡放溫暖的收尾，或輕輕約定接下來的相處。】"
+    ],
+    signature: "From [你的名字]",
+    actionButtonText: "收下這份聖誕心意 ✨",
+    afterClickMessage: "【按鈕點完後跳出的小彩蛋字，例如：記得帶著你的兌換券來找我喔！】"
+  },
+
+  // 介面輔助文案（可依個人語氣微調，不改也完全適用）
+  ui: {
+    pageTitle: "聖誕節限定驚喜 🎄",
+    introHint: "單指左右滑動（電腦可用滑鼠或方向鍵）",
+    scoreUnit: "分",
+    milestone100Toast: "🎉 集滿 100 分！所有聖誕驚喜都解鎖囉",
+    starlightBanner: "✨ 星光加倍時刻 ✨",
+    rewardTitle: "聖誕驚喜全部解鎖",
+    rewardSubtitle: "每一份都可以點開細細看喔",
+    gift1TapHint: "點擊翻開小秘密",
+    gift1FlipBackHint: "點擊翻回正面",
+    gift2TapHint: "點擊蓋上專屬印章",
+    gift2StampedLabel: "已收藏",
+    finalBadge: "100 分壓軸大獎",
+    envelopeHint: "點擊信封拆開閱讀",
+    skipTypewriterText: "點擊顯示全部",
+    replayButtonText: "再玩一次",
+    soundOnAria: "開啟音效",
+    soundOffAria: "靜音"
+  },
+
+  // 遊戲節奏數值微調（預設已調校至 25～30 秒輕鬆通關）
+  gameplay: {
+    targetScore: 100,
+    milestone1Score: 30,
+    milestone2Score: 65,
+    starScore: 5,
+    giftScore: 10,
+    specialScore: 15
+  }
+};
