@@ -31,13 +31,17 @@
     }
 
     unlock() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!this.ctx) {
-        this.ctx = new AudioCtx();
-      }
-      if (this.ctx.state === "suspended") {
-        this.ctx.resume().catch(() => {});
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      } catch (_) {
+        this.ctx = null;
       }
     }
 
@@ -49,34 +53,38 @@
     playBellNote(freq, startTime, duration = 0.4, volume = 0.14) {
       if (this.muted || !this.ctx) return;
 
-      const osc = this.ctx.createOscillator();
-      const overtone = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      const overtoneGain = this.ctx.createGain();
+      try {
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const overtoneGain = this.ctx.createGain();
 
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, startTime);
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startTime);
 
-      overtone.type = "triangle";
-      overtone.frequency.setValueAtTime(freq * 2, startTime);
+        overtone.type = "triangle";
+        overtone.frequency.setValueAtTime(freq * 2, startTime);
 
-      gain.gain.setValueAtTime(0.0001, startTime);
-      gain.gain.linearRampToValueAtTime(volume, startTime + 0.009);
-      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(volume, startTime + 0.009);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
-      overtoneGain.gain.setValueAtTime(0.0001, startTime);
-      overtoneGain.gain.linearRampToValueAtTime(volume * 0.22, startTime + 0.007);
-      overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.55);
+        overtoneGain.gain.setValueAtTime(0.0001, startTime);
+        overtoneGain.gain.linearRampToValueAtTime(volume * 0.22, startTime + 0.007);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.55);
 
-      osc.connect(gain);
-      overtone.connect(overtoneGain);
-      overtoneGain.connect(gain);
-      gain.connect(this.ctx.destination);
+        osc.connect(gain);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(gain);
+        gain.connect(this.ctx.destination);
 
-      osc.start(startTime);
-      overtone.start(startTime);
-      osc.stop(startTime + duration + 0.04);
-      overtone.stop(startTime + duration + 0.04);
+        osc.start(startTime);
+        overtone.start(startTime);
+        osc.stop(startTime + duration + 0.04);
+        overtone.stop(startTime + duration + 0.04);
+      } catch (_) {
+        // 忽略受限瀏覽器的音效例外，避免影響遊戲進行
+      }
     }
 
     playCatchStar() {
@@ -237,56 +245,60 @@
     afterClickMessage: document.getElementById("after-click-message")
   };
 
+  function setText(node, value) {
+    if (node) node.textContent = value == null ? "" : String(value);
+  }
+
   function populateConfigContent() {
     document.title = UI.pageTitle || CFG.introTitle;
 
-    el.introTitle.textContent = CFG.introTitle;
-    el.introSubtitle.textContent = CFG.introSubtitle;
-    el.startBtn.textContent = CFG.startButtonText;
-    el.introHint.textContent = UI.introHint || "";
+    setText(el.introTitle, CFG.introTitle);
+    setText(el.introSubtitle, CFG.introSubtitle);
+    setText(el.startBtn, CFG.startButtonText);
+    setText(el.introHint, UI.introHint || "");
 
-    el.scoreTarget.textContent = String(GP.targetScore);
-    el.scoreUnit.textContent = UI.scoreUnit || "";
-    el.starlightBanner.textContent = UI.starlightBanner || "";
+    setText(el.scoreTarget, String(GP.targetScore));
+    setText(el.scoreUnit, UI.scoreUnit || "");
+    setText(el.starlightBanner, UI.starlightBanner || "");
 
-    el.rewardTitle.textContent = UI.rewardTitle || CFG.introTitle;
-    el.rewardSubtitle.textContent = UI.rewardSubtitle || "";
+    setText(el.rewardTitle, UI.rewardTitle || CFG.introTitle);
+    setText(el.rewardSubtitle, UI.rewardSubtitle || "");
 
-    el.gift1Badge.textContent = CFG.gift1.badge;
-    el.gift1Title.textContent = CFG.gift1.title;
-    el.gift1TapHint.textContent = UI.gift1TapHint || "";
-    el.gift1BackTitle.textContent = CFG.gift1.title;
-    el.gift1Content.textContent = CFG.gift1.content;
-    el.gift1FlipBackHint.textContent = UI.gift1FlipBackHint || "";
+    setText(el.gift1Badge, CFG.gift1.badge);
+    setText(el.gift1Title, CFG.gift1.title);
+    setText(el.gift1TapHint, UI.gift1TapHint || "");
+    setText(el.gift1BackTitle, CFG.gift1.title);
+    setText(el.gift1Content, CFG.gift1.content);
+    setText(el.gift1FlipBackHint, UI.gift1FlipBackHint || "");
 
-    el.gift2Badge.textContent = CFG.gift2.badge;
-    el.gift2Title.textContent = CFG.gift2.title;
-    el.gift2VoucherName.textContent = CFG.gift2.voucherName;
-    el.gift2VoucherDesc.textContent = CFG.gift2.voucherDesc;
-    el.gift2VoucherCode.textContent = CFG.gift2.voucherCode;
-    el.gift2TapHint.textContent = UI.gift2TapHint || CFG.gift2.voucherFooter;
+    setText(el.gift2Badge, CFG.gift2.badge);
+    setText(el.gift2Title, CFG.gift2.title);
+    setText(el.gift2VoucherName, CFG.gift2.voucherName);
+    setText(el.gift2VoucherDesc, CFG.gift2.voucherDesc);
+    setText(el.gift2VoucherCode, CFG.gift2.voucherCode);
+    setText(el.gift2TapHint, UI.gift2TapHint || CFG.gift2.voucherFooter);
 
-    el.voucherModalHint.textContent = UI.voucherModalHint || "";
-    el.voucherModalKicker.textContent = CFG.gift2.title;
-    el.voucherModalBadge.textContent = CFG.gift2.badge;
-    el.voucherModalRecipient.textContent = `${CFG.gift2.voucherRecipientPrefix || ""}${CFG.recipientName}`;
-    el.voucherModalName.textContent = CFG.gift2.voucherName;
-    el.voucherModalDesc.textContent = CFG.gift2.voucherDesc;
-    el.voucherModalCode.textContent = CFG.gift2.voucherCode;
-    el.voucherModalSeal.textContent = UI.voucherSealText || "";
-    el.voucherModalFooter.textContent = CFG.gift2.voucherFooter;
-    el.closeVoucherBtn.textContent = UI.voucherCloseText || "";
+    setText(el.voucherModalHint, UI.voucherModalHint || "");
+    setText(el.voucherModalKicker, CFG.gift2.title);
+    setText(el.voucherModalBadge, CFG.gift2.badge);
+    setText(el.voucherModalRecipient, `${CFG.gift2.voucherRecipientPrefix || ""}${CFG.recipientName}`);
+    setText(el.voucherModalName, CFG.gift2.voucherName);
+    setText(el.voucherModalDesc, CFG.gift2.voucherDesc);
+    setText(el.voucherModalCode, CFG.gift2.voucherCode);
+    setText(el.voucherModalSeal, UI.voucherSealText || "");
+    setText(el.voucherModalFooter, CFG.gift2.voucherFooter);
+    setText(el.closeVoucherBtn, UI.voucherCloseText || "");
 
-    el.finalBadge.textContent = UI.finalBadge || "";
-    el.envelopeLabel.textContent = CFG.finalLetter.envelopeLabel;
-    el.envelopeHint.textContent = UI.envelopeHint || "";
-    el.replayBtn.textContent = UI.replayButtonText || "";
+    setText(el.finalBadge, UI.finalBadge || "");
+    setText(el.envelopeLabel, CFG.finalLetter.envelopeLabel);
+    setText(el.envelopeHint, UI.envelopeHint || "");
+    setText(el.replayBtn, UI.replayButtonText || "");
 
-    el.letterGreeting.textContent = CFG.finalLetter.greeting;
-    el.letterSignature.textContent = CFG.finalLetter.signature;
-    el.skipTypewriterBtn.textContent = UI.skipTypewriterText || "";
-    el.acceptLetterBtn.textContent = CFG.finalLetter.actionButtonText;
-    el.afterClickMessage.textContent = CFG.finalLetter.afterClickMessage;
+    setText(el.letterGreeting, CFG.finalLetter.greeting);
+    setText(el.letterSignature, CFG.finalLetter.signature);
+    setText(el.skipTypewriterBtn, UI.skipTypewriterText || "");
+    setText(el.acceptLetterBtn, CFG.finalLetter.actionButtonText);
+    setText(el.afterClickMessage, CFG.finalLetter.afterClickMessage);
   }
 
   /* ==========================================================================
@@ -492,6 +504,7 @@
   function startGame() {
     sound.unlock();
     sound.playUiChime();
+    resizeCanvases();
 
     state.mode = "playing";
     state.score = 0;
@@ -1682,6 +1695,19 @@
   window.addEventListener("blur", () => {
     state.keys.left = false;
     state.keys.right = false;
+  });
+
+  el.appShell.addEventListener("pointerdown", (e) => {
+    if (state.mode !== "playing") return;
+    if (e.target && e.target.closest && e.target.closest("#mute-btn")) return;
+    setTargetFromClientX(e.clientX);
+  });
+
+  el.appShell.addEventListener("pointermove", (e) => {
+    if (state.mode !== "playing") return;
+    if (e.pointerType === "mouse" || e.buttons > 0 || e.pressure > 0) {
+      setTargetFromClientX(e.clientX);
+    }
   });
 
   el.canvas.addEventListener("mousemove", (e) => {

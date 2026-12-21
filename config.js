@@ -89,3 +89,5 @@ const GAME_CONFIG = {
     specialScore: 15
   }
 };
+
+window.GAME_CONFIG = GAME_CONFIG;
