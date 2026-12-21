@@ -23,11 +23,12 @@ const GAME_CONFIG = {
   milestone30Toast: "解鎖第 1 份小禮物！開始下雪囉",
   milestone65Toast: "聖誕樹全部點亮了！進入星光加倍時刻",
 
-  // 禮物 1：30 分解鎖（小誇獎／小秘密佔位）
+  // 禮物 1：30 分解鎖（小小惡作劇：打開發現是空的，接著呈現第 2、3 份真禮物）
   gift1: {
     badge: "第 1 份驚喜 · 30 分解鎖",
-    title: "一個小小秘密",
-    content: "【這裡放你對他的小觀察，或是只有你們懂的梗，大約 2～3 句最剛好。】"
+    title: "神祕聖誕禮盒",
+    backTitle: "空的。",
+    content: "抱歉，這盒被我吃掉了。往下滑，下面那兩份我沒動過。"
   },
 
   // 禮物 2：65 分解鎖（專屬兌換券佔位）
@@ -64,8 +65,8 @@ const GAME_CONFIG = {
     starlightBanner: "星光加倍時刻",
     rewardTitle: "聖誕驚喜全部解鎖",
     rewardSubtitle: "依序打開每一份準備給你的禮物",
-    gift1TapHint: "點擊翻開這份小秘密",
-    gift1FlipBackHint: "已拆開 · 點擊可翻回正面",
+    gift1TapHint: "點擊拆開這份神祕禮盒",
+    gift1FlipBackHint: "往下看下一份才是真的",
     gift2TapHint: "點擊展開專屬兌換券（方便截圖保存）",
     voucherModalHint: "可直接截圖保存這張專屬兌換券",
     voucherSealText: "專屬生效",

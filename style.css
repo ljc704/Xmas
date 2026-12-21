@@ -668,19 +668,18 @@ button:focus-visible,
   justify-content: space-between;
   gap: 6px;
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 12px 26px rgba(4, 8, 22, 0.36);
 }
 
 .flip-card-front {
-  background: linear-gradient(145deg, rgba(28, 43, 82, 0.76), rgba(14, 22, 46, 0.82));
+  transform: rotateY(0deg);
+  background: linear-gradient(145deg, rgba(28, 43, 82, 0.92), rgba(14, 22, 46, 0.95));
 }
 
 .flip-card-back {
   transform: rotateY(180deg);
-  background: linear-gradient(145deg, rgba(46, 36, 26, 0.9), rgba(24, 28, 52, 0.92));
-  border-color: rgba(255, 209, 102, 0.42);
+  background: linear-gradient(145deg, rgba(26, 33, 56, 0.94), rgba(15, 21, 40, 0.96));
+  border: 1.5px dashed rgba(255, 209, 102, 0.42);
 }
 
 .card-top-meta {

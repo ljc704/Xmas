@@ -267,7 +267,7 @@
     setText(el.gift1Badge, CFG.gift1.badge);
     setText(el.gift1Title, CFG.gift1.title);
     setText(el.gift1TapHint, UI.gift1TapHint || "");
-    setText(el.gift1BackTitle, CFG.gift1.title);
+    setText(el.gift1BackTitle, CFG.gift1.backTitle || CFG.gift1.title);
     setText(el.gift1Content, CFG.gift1.content);
     setText(el.gift1FlipBackHint, UI.gift1FlipBackHint || "");
 
