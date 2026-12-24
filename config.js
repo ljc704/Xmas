@@ -28,7 +28,7 @@ const GAME_CONFIG = {
     badge: "第 1 份驚喜",
     title: "神祕聖誕禮盒",
     backTitle: "空的。",
-    content: "抱歉，這盒被我吃掉了。沒關係，剩下那兩份我沒動過。"
+    content: "抱歉，這盒被我吃掉了。不要打我～"
   },
 
   // 禮物 2（專屬兌換券）
@@ -36,7 +36,7 @@ const GAME_CONFIG = {
     badge: "第 2 份驚喜",
     title: "兌換券",
     voucherName: "金莎巧克力兌換券",
-    voucherDesc: "不限時間地點，想吃甜的時候隨時都能找我兌換，保證親手奉上。",
+    voucherDesc: "想吃甜的時候都能找我兌換，保證親手奉上。，前提是我要在嘉義啦哈哈",
     voucherFooter: "截圖傳給我即可生效",
     voucherCode: "XMAS-2026-SPECIAL",
     voucherRecipientPrefix: "專屬持有人："
